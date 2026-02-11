@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>USA Finance Calculators</title>
+    <meta name="description"
+        content="A premium, smooth set of USA finance calculators (investment, retirement, 401k, Roth IRA, debt payoff, emergency fund, college savings)." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="wrap topbar__inner">
+            <div class="brand">
+                <div class="brand__mark" aria-hidden="true"></div>
+                <div class="brand__text">
+                    <div class="brand__name">FinanceCalc</div>
+                    <div class="brand__tag">USA calculators • static • smooth</div>
+                </div>
+            </div>
+
+            <div class="topbar__right">
+                <div class="searchFake" title="UI only (static site)">
+                    <span class="searchFake__icon" aria-hidden="true">⌕</span>
+                    <span class="searchFake__text">Search calculators…</span>
+                    <span class="searchFake__kbd">⌘K</span>
+                </div>
+                <button class="btn btn--ghost" id="btnReset" type="button">Reset</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap main">
+        <!-- LEFT: MAIN CALC -->
+        <section class="card card--big">
+            <div class="card__head">
+                <h1 class="h1" id="calcTitle">Investment calculator</h1>
+                <p class="sub" id="calcSub">
+                    Estimate future value with contributions and compound growth. Educational use only.
+                </p>
+            </div>
+
+            <div class="calcTabs" role="tablist" aria-label="Calculators">
+                <button class="calcTab is-active" data-calc="invest" type="button">Investing</button>
+                <button class="calcTab" data-calc="retirement" type="button">Retirement</button>
+                <button class="calcTab" data-calc="401k" type="button">401(k)</button>
+                <button class="calcTab" data-calc="roth" type="button">Roth IRA</button>
+                <button class="calcTab" data-calc="debt" type="button">Debt payoff</button>
+                <button class="calcTab" data-calc="emergency" type="button">Emergency fund</button>
+                <button class="calcTab" data-calc="college" type="button">College savings</button>
+            </div>
+
+            <div class="grid">
+                <!-- Controls (dynamic) -->
+                <div class="controls" id="controls"></div>
+
+                <!-- Chart + Summary -->
+                <div class="viz">
+                    <div class="legend" id="legend">
+                        <div class="legend__item">
+                            <span class="swatch swatch--a"></span>
+                            <span id="legendA">Contributions</span>
+                        </div>
+                        <div class="legend__item">
+                            <span class="swatch swatch--b"></span>
+                            <span id="legendB">Estimated growth</span>
+                        </div>
+                    </div>
+
+                    <div class="donutWrap" id="donutSection">
+                        <svg class="donut" viewBox="0 0 120 120" aria-label="Donut chart">
+                            <circle class="donut__track" cx="60" cy="60" r="44"></circle>
+                            <circle class="donut__a" cx="60" cy="60" r="44"></circle>
+                            <circle class="donut__b" cx="60" cy="60" r="44"></circle>
+                        </svg>
+
+                        <div class="donutCenter">
+                            <div class="donutCenter__k" id="centerK">Projected value</div>
+                            <div class="donutCenter__v" id="centerV">$—</div>
+                            <div class="donutCenter__s" id="centerS">—</div>
+                        </div>
+                    </div>
+
+                    <div class="results" id="results"></div>
+
+                    <div class="callout" id="callout" hidden></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT: SIDE PANEL -->
+        <aside class="side">
+            <section class="card">
+                <div class="sideHero">
+                    <div class="coin" aria-hidden="true">$</div>
+                    <div class="sideHero__title">Try a quick scenario</div>
+                    <div class="sideHero__sub" id="sideHint">Boost contributions and see the difference instantly.</div>
+                    <button class="btn btn--cta" id="btnBoost" type="button">Boost by $50</button>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="listHead">
+                    <div class="listHead__title">Popular calculators</div>
+                </div>
+                <div class="list" id="popularList">
+                    <button class="list__item" data-jump="retirement" type="button">Retirement savings</button>
+                    <button class="list__item" data-jump="401k" type="button">401(k) growth</button>
+                    <button class="list__item" data-jump="roth" type="button">Roth IRA estimate</button>
+                    <button class="list__item" data-jump="debt" type="button">Debt payoff</button>
+                    <button class="list__item" data-jump="emergency" type="button">Emergency fund</button>
+                    <button class="list__item" data-jump="college" type="button">College savings</button>
+                </div>
+            </section>
+        </aside>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
